@@ -25,7 +25,7 @@ const Contact = () => {
               GitHub
             </a>
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/ajayi-favour-34baa9423/"
               target="_blank"
               rel="noreferrer"
               className="font-mono text-sm uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"

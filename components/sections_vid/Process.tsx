@@ -1,45 +1,46 @@
-import React from 'react';
-
-interface Steps {
-  topic: string;
-  description: string;
-}
-
-const step: Steps[] = [
+const PROCESS = [
   {
-    topic: "Brief",
-    description: "You share footage, references, and the goal -- views, sales, or brand awareness.",
+    title: "Brief",
+    description: "You share footage, references, and the goal — views, sales, or brand awareness.",
   },
   {
-    topic: "First Cut",
+    title: "First Cut",
     description: "Structure, pacing, and hook come first. You review a draft within 48 hours.",
   },
   {
-    topic: "Polish",
-    description: "Robust server-side architecture using Express.js and Supabase for secure data management.",
+    title: "Polish",
+    description: "Motion graphics, captions, sound design, and color grading applied on approval.",
   },
   {
-    topic: "Delivery",
-    description: "Bridging hardware and software via ESP32, Python bots, and custom sensor-based systems.",
+    title: "Delivery",
+    description: "Exported for each platform — vertical, square, and widescreen versions.",
   },
-]
+];
 
 const Process = () => {
   return (
-    <section id="services">
-      <div className="flex justify-between border-b border-t border-[rgba(13,25,38,0.1)] font-mono p-[1.5rem] text-[0.75rem]">
-        <p className="text-gray-600">04 / PROCESS</p>
+    <section className="animate-reveal border-x border-border [animation-delay:300ms]">
+      <div className="border-b border-border p-8">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          03 / Process
+        </span>
       </div>
-      <div className="grid grid-cols-4 font-sans">
-        {step.map((step, index) => (
-          <div key={index} className="group border-r last:border-r-0 border-[rgba(13,25,38,0.1)] p-5 flex flex-col gap-[1rem] hover:bg-[#F5EAE3] transition-colors">
-            <h4 className="text-[0.938rem] font-bold">{step.topic}</h4>
-            <p className="text-[0.75rem] text-gray-500">{step.description}</p>
+      <div className="grid md:grid-cols-4">
+        {PROCESS.map((step, index) => (
+          <div
+            key={step.title}
+            className={`group p-8 transition-colors hover:bg-accent/5 ${
+              index < PROCESS.length - 1 ? "border-b border-border md:border-r md:border-b-0" : ""
+            }`}
+          >
+            <span className="mb-4 block font-mono text-[10px] text-accent">0{index + 1}</span>
+            <h3 className="mb-4 font-bold">{step.title}</h3>
+            <p className="text-xs leading-relaxed text-muted-foreground">{step.description}</p>
           </div>
         ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
 export default Process;

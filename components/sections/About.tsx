@@ -1,65 +1,67 @@
-import React from 'react';
-
-interface ToolkitGroup {
-  category: string;
-  items: string[];
-}
-
-const toolkit: ToolkitGroup[] = [
+const SKILL_GROUPS = [
   {
-    category: "WEB",
-    items: ["React / NextJS", "Javascript (ES6+)", "HTML5 / CSS3", "Tailwind CSS"],
+    title: "Web",
+    items: ["React", "JavaScript (ES6+)", "HTML5 / CSS3", "Tailwind CSS", "Express.js"],
   },
   {
-    category: "MOBILE",
-    items: ["Flutter", "Dart", "Firebase"],
+    title: "Mobile",
+    items: ["Flutter", "Dart", "Firebase Auth", "Push Notifications"],
   },
   {
-    category: "BACKEND",
-    items: ["Python", "Go", "Supabase / Firebase", "IoT (ESP32 / Arduino)", "ExpressJS", "Git / Github"]
+    title: "Backend",
+    items: ["Python", "Supabase / SQL", "IoT (ESP32 / Arduino)", "Git / GitHub"],
   },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="mt-[8rem]">
-      
-      {/* Row Section 1 */}
-      <div className="grid grid-cols-[12.5rem_1fr] border-b border-[rgba(13,25,38,0.1)]">
-        <div className="border-r border-[rgba(13,25,38,0.1)] p-[2rem]">
-          <span className="font-mono text-[0.75rem] tracking-widest text-gray-600">01 / IDENTITY</span>
+    <>
+      {/* About */}
+      <section
+        id="about"
+        className="animate-reveal grid border-x border-b border-border [animation-delay:100ms] md:grid-cols-[1fr_2fr]"
+      >
+        <div className="border-b border-border p-8 md:border-r md:border-b-0">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            01 / Identity
+          </span>
         </div>
-        <div className="p-[2rem] flex items-center">
-          <p className="text-[0.75rem] md:text-[1.875rem] text-gray-900 leading-snug">I bridge the gap between hardware and software. From Python bots that automate workflows to ESP32-powered health systems, I build tools that solve tangible problems for businesses and users.</p>
+        <div className="p-8 md:p-16">
+          <p className="text-2xl leading-snug text-balance">
+            I bridge the gap between hardware and software. From Python bots that automate
+            workflows to ESP32-powered health systems, I build tools that solve tangible problems
+            for businesses and users.
+          </p>
         </div>
-      </div>
-      
-      {/* Row Section 2 */}
-      <div className="grid grid-cols-[12.5rem_1fr] border-b border-[rgba(13,25,38,0.1)]">
-        <div className="border-r border-[rgba(13,25,38,0.1)] p-[2rem]">
-          <span className="font-mono text-[0.75rem] tracking-widest text-gray-600">02 / TOOLKIT</span>
+      </section>
+
+      {/* Skills */}
+      <section
+        id="skills"
+        className="animate-reveal grid border-x border-b border-border [animation-delay:200ms] md:grid-cols-[1fr_2fr]"
+      >
+        <div className="border-b border-border p-8 md:border-r md:border-b-0">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            02 / Toolkit
+          </span>
         </div>
-        <div className="p-[2rem] grid grid-cols-3 gap-[2rem]">
-          {toolkit.map((group) => (
-            <div key={group.category}>
-              <div className="flex items-center gap-[0.5rem] mb-[1rem]">
-                <span className="w-[0.375rem] h-[0.375rem] bg-[#E85E00] inline-block" />
-                <span className="font-mono text-xs font-bold tracking-widest text-gray-900">{group.category}</span>
-              </div>
-              <ul className="space-y-2">
+        <div className="grid grid-cols-1 gap-12 p-8 sm:grid-cols-3 md:p-16">
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.title}>
+              <h3 className="mb-6 flex items-center gap-2 font-mono text-xs font-bold uppercase">
+                <span className="size-1.5 rounded-full bg-accent" /> {group.title}
+              </h3>
+              <ul className="space-y-2 text-sm font-medium text-muted-foreground">
                 {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="font-sans text-[0.875rem] text-gray-600"
-                  >{item}</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
+      </section>
+    </>
+  );
+};
 
 export default About;

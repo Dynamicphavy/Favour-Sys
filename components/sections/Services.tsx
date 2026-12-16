@@ -1,54 +1,52 @@
-import React from 'react';
-
-interface Service {
-  topic: string;
-  description: string;
-  status?: string;
-}
-
-const services: Service[] = [
+const SERVICES = [
   {
-    topic: "Mobile Apps",
-    description: "Custom Flutter applications built for both iOS and Android with seamless cloud integration.",
-    status: "AVAILABLE",
+    title: "Mobile Apps",
+    description:
+      "Custom Flutter applications built for both iOS and Android with seamless cloud integration.",
   },
   {
-    topic: "Web Solutions",
-    description: "High-performance React web applications optimized for speed, conversion, and scalability.",
-    status: "AVAILABLE",
+    title: "Web Solutions",
+    description:
+      "High-performance React web applications optimized for speed, conversion, and scalability.",
   },
   {
-    topic: "Backend & APIs",
-    description: "Robust server-side architecture using Express.js and Supabase for secure data management.",
-    status: "AVAILABLE",
+    title: "Backend & APIs",
+    description:
+      "Robust server-side architecture using Express.js and Supabase for secure data management.",
   },
   {
-    topic: "IoT & Automation",
-    description: "Bridging hardware and software via ESP32, Python bots, and custom sensor-based systems.",
-    status: "AVAILABLE",
+    title: "IoT & Automation",
+    description:
+      "Bridging hardware and software via ESP32, Python bots, and custom sensor-based systems.",
   },
-]
+];
 
 const Services = () => {
   return (
-    <section id="services">
-      <div className="flex justify-between border-b border-[rgba(13,25,38,0.1)] font-mono p-[1.5rem] text-[0.75rem]">
-        <p className="text-gray-600">04 / SERVICES</p>
+    <section id="services" className="animate-reveal border-x border-border [animation-delay:400ms]">
+      <div className="border-b border-border p-8">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          04 / Services
+        </span>
       </div>
-      <div className="grid grid-cols-4 font-sans">
-        {services.map((service, index) => (
-          <div key={index} className="group border-r last:border-r-0 border-[rgba(13,25,38,0.1)] p-5 flex flex-col gap-[1rem] hover:bg-[#F5EAE3] transition-colors">
-            <h4 className="text-[0.938rem] font-bold">{service.topic}</h4>
-            <p className="text-[0.75rem] text-gray-500">{service.description}</p>
-
-            {service.status && (
-              <span className="font-mono text-[0.625rem] tracking-widest text-[#E85E00] mt-auto pt-[1rem] opacity-0 group-hover:opacity-100 transition-opacity">→ {service.status}</span>
-            )}
+      <div className="grid md:grid-cols-4">
+        {SERVICES.map((service, index) => (
+          <div
+            key={service.title}
+            className={`group p-8 transition-colors hover:bg-accent/5 ${
+              index < SERVICES.length - 1 ? "border-b border-border md:border-r md:border-b-0" : ""
+            }`}
+          >
+            <h4 className="mb-4 font-bold">{service.title}</h4>
+            <p className="mb-6 text-xs leading-relaxed text-muted-foreground">{service.description}</p>
+            <span className="font-mono text-[10px] text-accent opacity-0 transition-opacity group-hover:opacity-100">
+              → AVAILABLE
+            </span>
           </div>
         ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
 export default Services;

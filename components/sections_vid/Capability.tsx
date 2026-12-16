@@ -1,44 +1,32 @@
-import React from 'react';
-
-interface Capable {
-  items: string[];
-}
-
-const cap: Capable[] = [
-  {
-    items: ["Short-form Videos", "Social media content", "Captions / subtitles"],
-  },
-  {
-    items: ["Instagram / Facebook Reels", "Promotional videos", "Color correction"],
-  },
+const CAPABILITIES = [
+  "Short-form videos",
+  "Instagram / Facebook Reels",
+  "YouTube videos",
+  "Promotional videos",
+  "Social media content",
+  "Motion graphics",
+  "Captions / subtitles",
+  "Color correction",
 ];
 
 const Capability = () => {
   return (
-    <section id="about" className="mt-[8rem]">
-      
-      {/* Row Section 2 */}
-      <div className="grid grid-cols-[12.5rem_1fr] border-b border-[rgba(13,25,38,0.1)]">
-        <div className="border-r border-[rgba(13,25,38,0.1)] p-[2rem]">
-          <span className="font-mono text-[0.75rem] tracking-widest text-gray-600">01 / CAPABILITIES</span>
-        </div>
-        <div className="p-[2rem] grid grid-cols-3 gap-[2rem]">
-          {cap.map((group, index) => (
-            <div key={index}>
-              <ul className="list-disc space-y-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="font-sans text-[0.875rem] text-gray-600"
-                  >{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <section className="animate-reveal grid border-x border-b border-border [animation-delay:100ms] md:grid-cols-[1fr_2fr]">
+      <div className="border-b border-border p-8 md:border-r md:border-b-0">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          01 / Capabilities
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-4 p-8 md:p-16">
+        {CAPABILITIES.map((item) => (
+          <div key={item} className="flex items-center gap-2 text-sm font-medium">
+            <span className="size-1.5 rounded-full bg-accent" />
+            {item}
+          </div>
+        ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
 export default Capability;

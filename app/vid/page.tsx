@@ -1,15 +1,27 @@
+import type { Metadata } from "next";
 import Nav from "@/components/sections_vid/Nav";
 import Vid from "@/components/sections_vid/Vid";
 import Footer from "@/components/Footer";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Video Editing — Favour Ajayi | Reels, Ads & Shorts",
+  description:
+    "Featured edits by Favour Ajayi: Instagram reels, product ads, YouTube shorts and cinematic cuts — motion graphics, captions and color correction included.",
+  openGraph: {
+    title: "Video Editing — Favour Ajayi",
+    description:
+      "Watch featured edits: social reels, product ads, YouTube shorts and cinematic cuts.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export default function VideoPage() {
   return (
-    <>
-      <div className="border-x border-[rgba(13,25,38,0.3)] min-h-screen flex flex-col bg-[#F5F3EE]">
-        <Nav />
-        <Vid />
-        <Footer />
-      </div>
-    </>
-  )
+    <div className="min-h-screen bg-background font-sans text-foreground">
+      <Nav />
+      <Vid />
+      <Footer />
+    </div>
+  );
 }

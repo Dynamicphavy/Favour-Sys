@@ -1,115 +1,136 @@
-import React from 'react';
-import Image from 'next/image';
+import Image from "next/image";
 
-interface Projects {
-  title: string;
+interface ProjectItem {
+  name: string;
   tag: string;
-  description: string
-  stack: string;
   image: string;
-  view: string;
-  code: string;
-  layout: "image-left" | "image-right";
+  alt: string;
+  problem: string;
+  solution: string;
+  tech: string;
+  liveUrl?: string;
+  github?: string;
 }
 
-const projects: Projects[] = [
+const PROJECTS: ProjectItem[] = [
   {
-    title: "Payhip Clone",
-    tag: "PYTHON",
-    description: "A digital product marketplace inspired by Payhip, built to help creators showcase and sell digital products through an online storefront. Features include product listings, shopping cart functionality, and a responsive user interface",
-    stack: "NextJS · Go",
-    image: "/images/payhip.png",
-    view: "",
-    code: "",
-    layout: "image-left",
+    name: "The Place Soteria",
+    tag: "NEXT.JS / SUPABASE",
+    image: "/images/place-soteria-site.png",
+    alt: "The Place Soteria radiodiagnostics center website explaining scan preparation and WhatsApp referrals",
+    problem:
+      "Diagnostic scans can be intimidating, leaving patients confused by medical jargon, unsure how to prepare, and frustrated by slow, unclear booking processes.",
+    solution:
+      "I built a clear, patient-first website for The Place Soteria Radiodiagnostics Center that explains scan procedures in plain English and integrates instant WhatsApp referral uploads for frictionless booking.",
+    tech: "Next.js · Supabase",
   },
   {
-    title: "Wearable Health Sys",
+    name: "Wearable Health Sys",
     tag: "IOT / WEB",
-    description: "A wearable health monitoring system powered by ESP32 and integrated with Firebase to collect and transmit vital signs to a web dashboard for remote monitoring. Design to support preventive healthcare through health data visualization and alerts for abnormal readings.",
-    stack: "ESP32 · Firebase · Javascript · IoT Sensors",
-    image: "/images/health.png",
-    view: "https://lucky-rugelach-faf235.netlify.app",
-    code: "https://github.com/Dynamicphavy/Health-Monitoring",
-    layout: "image-right",
+    image: "/images/project-health.jpg",
+    alt: "ESP32 circuit board with sensors connected to a web health-monitoring dashboard",
+    problem:
+      "Remote patient monitoring often lacks real-time data flow between hardware and clinical dashboards.",
+    solution:
+      "ESP32-based wearable transmitting vitals to Firebase. Features an admin dashboard with automated email alerts for abnormal readings.",
+    tech: "ESP32 · Firebase · JavaScript · IoT Sensors",
+    liveUrl: "https://wearable-health-monitoring.onrender.com/log.html",
+    github: "https://github.com/Dynamicphavy/Health-Monitoring",
   },
   {
-    title: "Health Information Management System",
-    tag: "WEB",
-    description: "A web-based health information management system designed to streamline patient record management, organize medical information, and improve access to healthcare data through a centralized platform.",
-    stack: "NextJS · Tailwindcss · Supabase",
-    image: "/images/management.png",
-    view: "",
-    code: "https://github.com/Dynamicphavy/Health-Information-Management-System",
-    layout: "image-left",
+    name: "ClinicStock",
+    tag: "NEXT.JS / SUPABASE",
+    image: "/images/clinicstock-dashboard.png",
+    alt: "ClinicStock inventory dashboard tracking clinic supplies, stock levels, batches, and expiry dates",
+    problem:
+      "Small clinics need to know what supplies they have, how much remains, which batches are approaching expiry, what needs replenishing and who changed stock records. Spreadsheets and paper records can make this difficult to manage consistently.",
+    solution:
+      "ClinicStock provides a central inventory dashboard for registering products, tracking stock movements, monitoring batch expiry dates and generating reports.",
+    tech: "Next.js · Supabase",
+    liveUrl: "https://clinicstock.favourajayi308.workers.dev/",
+    github: "https://github.com/Dynamicphavy/clinicstock",
   },
-]
+];
 
 const Project = () => {
   return (
-    <section id="projects">
-      <div className="flex justify-between border-b border-[rgba(13,25,38,0.1)] font-mono p-[1.5rem] text-[0.75rem]">
-        <p className="text-gray-600">03 / CASE STUDIES</p>
-        <p className="text-[#E85E00]">3 ACTIVE MODULES</p>
+    <section id="projects" className="animate-reveal border-x border-border [animation-delay:300ms]">
+      <div className="flex items-center justify-between border-b border-border p-8">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          03 / Case Studies
+        </span>
+        <span className="font-mono text-[10px] text-accent">{PROJECTS.length} ACTIVE MODULES</span>
       </div>
-      {projects.map((project) => {
-        const imageBlock = (
-          <div
-            className={`p-[2rem] flex justify-center items-center ${
-              project.layout === "image-left"
-                ? "border-r border-[rgba(13,25,38,0.1)]"
-                : "border-l border-[rgba(13,25,38,0.1)]"
-              }`}
-          >
-            <div className={`w-[31.25rem] h-[18.75rem]`}>
-              <Image src={project.image} width={600} height={400} className="w-full h-full object-cover" alt={project.title} />
-            </div>
-          </div>
-        );
-        
-        const contentBlock = (
-          <div className="p-[2rem]">
-            <div className="flex justify-between items-start w-[31.25rem] mb-[1rem]">
-              <h3 className="font-sans font-bold text-[1.875rem]">{project.title}</h3>
-              <span className="bg-[#0D1926] text-white font-mono text-[0.625rem] tracking-widest px-[0.75rem] py-[0.375rem]">{project.tag}</span>
-            </div>
-            <div className="mb-[1rem]">
-              <p className="font-mono text-[#E85E00] text-[0.75rem] tracking-widest mb-[0.25rem]">DESCRIPTION</p>
-              <p className="text-[#677481] leading-relaxed">{project.description}</p>
-            </div>
-            <p className="font-mono text-[0.75rem] text-gray-500 mb-[2rem]">{project.stack}</p>
-            <div className="flex gap-[1.5rem]">
-              <a href="" className="font-mono text-[0.75rem] tracking-widest hover:text-[#E85E00] border-b-2 border-[#E85E00] pb-[0.25rem] w-fit transition-colors">VIEW PROJECT</a>
-              <a href="" className="font-mono text-[0.75rem] tracking-widest text-[#0D1926] border-b-2 border-gray-300 hover:border-[#0D1926] transition-colors">SOURCE CODE</a>
-            </div>
-          </div>
-        );
 
-        return (
+      {PROJECTS.map((project, index) => (
+        <article
+          key={project.name}
+          className="group grid border-b border-border transition-colors duration-500 hover:bg-card md:grid-cols-2"
+        >
           <div
-            key={project.title}
-            className={`grid border-b border-[rgba(13,25,38,0.1)] hover:bg-white transition-colors ${
-              project.layout === "image-left"
-                ? "grid-cols-[37.5rem_1fr]"
-                : "grid-cols-[1fr_37.5rem]"
+            className={`border-b border-border p-8 md:border-b-0 md:p-12 ${
+              index % 2 === 1 ? "md:order-last md:border-l" : "md:border-r"
             }`}
           >
-            {project.layout === "image-left" ? (
-              <>
-                {imageBlock}
-                {contentBlock}
-              </>
-            ) : (
-              <>
-                {contentBlock}
-                {imageBlock}
-              </>
+            <Image
+              src={project.image}
+              alt={project.alt}
+              width={1200}
+              height={900}
+              className="aspect-[4/3] w-full rounded-sm object-cover outline-1 -outline-offset-1 outline-foreground/5"
+            />
+          </div>
+          <div className="flex flex-col justify-between p-8 md:p-12">
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <h3 className="text-3xl font-bold tracking-tight">{project.name}</h3>
+                <span className="shrink-0 bg-foreground px-2 py-1 font-mono text-[10px] text-background">
+                  {project.tag}
+                </span>
+              </div>
+              <div className="space-y-6">
+                <div>
+                  <span className="mb-1 block font-mono text-[10px] uppercase text-accent">
+                    The Problem
+                  </span>
+                  <p className="text-sm text-muted-foreground">{project.problem}</p>
+                </div>
+                <div>
+                  <span className="mb-1 block font-mono text-[10px] uppercase text-accent">
+                    The Solution
+                  </span>
+                  <p className="text-sm text-muted-foreground">{project.solution}</p>
+                </div>
+                <p className="font-mono text-[11px] text-muted-foreground">{project.tech}</p>
+              </div>
+            </div>
+            {(project.liveUrl || project.github) && (
+              <div className="mt-10 flex gap-4">
+                <a
+                  href={project.liveUrl ?? project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-b-2 border-accent pb-1 font-mono text-xs font-bold transition-colors group-hover:text-accent"
+                >
+                  VIEW PROJECT
+                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-b-2 border-border pb-1 font-mono text-xs font-bold transition-colors hover:border-foreground"
+                  >
+                    SOURCE CODE
+                  </a>
+                )}
+              </div>
             )}
           </div>
-        );
-      })}
+        </article>
+      ))}
     </section>
-  )
-}
+  );
+};
 
 export default Project;

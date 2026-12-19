@@ -23,6 +23,8 @@ const PROJECTS: ProjectItem[] = [
     solution:
       "I built a clear, patient-first website for The Place Soteria Radiodiagnostics Center that explains scan procedures in plain English and integrates instant WhatsApp referral uploads for frictionless booking.",
     tech: "Next.js · Supabase",
+    liveUrl: "https://soteria-web.favourajayi308.workers.dev/",
+    github: "https://github.com/Dynamicphavy/soteria-web",
   },
   {
     name: "Wearable Health Sys",
